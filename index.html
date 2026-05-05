@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Igreja Atos 2 – Belo Horizonte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --dark: #0D1117;
+      --dark2: #161B24;
+      --dark3: #1E2530;
+      --cream: #F8F5EF;
+      --cream2: #EDE9E1;
+      --gold: #C4964A;
+      --gold-light: #D4AE72;
+      --white: #FFFFFF;
+      --text-main: #1A1A2E;
+      --text-muted: #6B7280;
+      --section-pad: clamp(4rem, 8vw, 7rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--text-main);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(13, 17, 23, 0.97);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(196, 150, 74, 0.2);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 40px; height: 40px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      flex-shrink: 0;
+      /* SUBSTITUIR: <img src="logo.png" style="width:40px;height:40px;border-radius:50%"> */
+    }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--white) !important;
+      padding: 8px 20px;
+      border-radius: 2px;
+    }
+    .nav-cta:hover { background: var(--gold-light); color: var(--white) !important; }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+    .mobile-menu a:hover { color: var(--gold-light); }
+    .mobile-close {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: none; border: none;
+      color: var(--white); font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    #inicio {
+      min-height: 100vh;
+      background: var(--dark);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* SUBSTITUIR: background-image: url('hero.jpg'); */
+      background: linear-gradient(135deg, #0D1117 0%, #1a2035 50%, #0D1117 100%);
+      background-size: cover;
+      background-position: center;
+      opacity: 0.6;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(13,17,23,0.3) 0%, rgba(13,17,23,0.7) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 1.5rem;
+      max-width: 800px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(196,150,74,0.4);
+      padding: 6px 18px;
+      margin-bottom: 2rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease 0.15s both;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-style: italic;
+      font-weight: 300;
+      color: rgba(255,255,255,0.7);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fadeUp 0.8s ease 0.3s both;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.8s ease 0.45s both;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 32px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,0.4);
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 32px;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(196,150,74,0.1); }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.4);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: rgba(196,150,74,0.5);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem); }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--dark);
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .divider {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    /* ── SOBRE ── */
+    #sobre { background: var(--cream); }
+    .sobre-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+    .sobre-img {
+      position: relative;
+      aspect-ratio: 4/5;
+    }
+    .sobre-img-main {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* SUBSTITUIR: <img src="sobre.jpg"> */
+      background: var(--cream2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .sobre-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--dark3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 13px;
+      gap: 8px;
+    }
+    .sobre-img-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 120px;
+      height: 120px;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+    .sobre-img-accent span:first-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1;
+    }
+    .sobre-img-accent span:last-child {
+      font-size: 11px;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .sobre-text p {
+      color: var(--text-muted);
+      line-height: 1.85;
+      font-size: 16px;
+      margin-bottom: 1rem;
+    }
+    .sobre-valores {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .valor-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .valor-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .valor-item p {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+      margin: 0 !important;
+    }
+
+    /* ── CULTOS ── */
+    #cultos { background: var(--dark); padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem); }
+    #cultos .section-title { color: var(--white); }
+    #cultos .section-label { color: var(--gold); }
+    .cultos-grid {
+      max-width: 1100px;
+      margin: 3rem auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px;
+      background: rgba(255,255,255,0.05);
+    }
+    .culto-card {
+      background: var(--dark2);
+      padding: 2.5rem 2rem;
+      transition: background 0.3s;
+    }
+    .culto-card:hover { background: var(--dark3); }
+    .culto-day {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .culto-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.25rem;
+    }
+    .culto-time {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .culto-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.6;
+    }
+
+    /* ── EVENTOS ── */
+    #eventos { background: var(--cream); }
+    .eventos-wrap { max-width: 1100px; margin: 0 auto; }
+    .eventos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .ver-todos {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ver-todos:hover { color: var(--dark); }
+    .eventos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .evento-card {
+      background: var(--white);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .evento-card:hover { transform: translateY(-4px); }
+    .evento-img {
+      height: 180px;
+      background: var(--dark3);
+      position: relative;
+      overflow: hidden;
+      /* SUBSTITUIR: <img src="evento.jpg" style="width:100%;height:100%;object-fit:cover"> */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.2);
+      font-size: 12px;
+    }
+    .evento-img-placeholder { text-align: center; line-height: 1.5; }
+    .evento-date-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--white);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .evento-body { padding: 1.5rem; }
+    .evento-category {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .evento-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .evento-info {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── EQUIPE ── */
+    #equipe { background: var(--cream2); }
+    .equipe-wrap { max-width: 1100px; margin: 0 auto; }
+    .equipe-intro {
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+    .equipe-intro p {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-top: 1rem;
+    }
+    .equipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+    .membro-card { text-align: center; }
+    .membro-foto {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      background: var(--dark3);
+      overflow: hidden;
+      /* SUBSTITUIR: <img src="pastor.jpg" style="width:100%;height:100%;object-fit:cover"> */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: rgba(255,255,255,0.3);
+      border: 3px solid var(--cream2);
+    }
+    .membro-nome {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.25rem;
+    }
+    .membro-cargo {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── SERMÕES ── */
+    #sermoes { background: var(--dark); padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem); }
+    #sermoes .section-title { color: var(--white); }
+    .sermoes-wrap { max-width: 1100px; margin: 0 auto; }
+    .sermoes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .sermao-card {
+      background: var(--dark2);
+      padding: 2rem;
+      border-left: 2px solid var(--gold);
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+    .sermao-card:hover { background: var(--dark3); }
+    .sermao-date {
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.75rem;
+    }
+    .sermao-titulo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .sermao-pastor {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 1rem;
+    }
+    .sermao-verse {
+      font-size: 13px;
+      font-style: italic;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.5;
+    }
+    .sermao-play {
+      margin-top: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .play-icon {
+      width: 28px; height: 28px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+    }
+
+    /* ── GALERIA ── */
+    #galeria { background: var(--cream); }
+    .galeria-wrap { max-width: 1100px; margin: 0 auto; }
+    .galeria-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 8px;
+    }
+    .galeria-item {
+      background: var(--dark3);
+      overflow: hidden;
+      cursor: pointer;
+      transition: opacity 0.3s;
+      /* SUBSTITUIR: background-image: url('foto.jpg'); background-size: cover; background-position: center; */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+      font-size: 12px;
+    }
+    .galeria-item:hover { opacity: 0.85; }
+    .galeria-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .galeria-item:nth-child(5) { grid-column: span 2; }
+    .galeria-nota {
+      margin-top: 1.5rem;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ── LOCALIZAÇÃO ── */
+    #localizacao { background: var(--cream2); }
+    .local-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .local-info { padding-top: 0.5rem; }
+    .local-info .divider { margin: 1rem 0; }
+    .local-item {
+      margin-bottom: 1.5rem;
+    }
+    .local-item-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .local-item p {
+      font-size: 15px;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .mapa-placeholder {
+      width: 100%;
+      height: 380px;
+      background: var(--dark3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 12px;
+      color: rgba(255,255,255,0.3);
+      font-size: 13px;
+    }
+    .mapa-placeholder a {
+      margin-top: 1rem;
+      padding: 10px 24px;
+      background: var(--gold);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .mapa-placeholder a:hover { background: var(--gold-light); }
+
+    /* ── CONTATO ── */
+    #contato { background: var(--dark); padding: var(--section-pad) clamp(1.5rem, 5vw, 4rem); }
+    #contato .section-title { color: var(--white); }
+    #contato .section-label { color: var(--gold); }
+    .contato-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 5rem;
+      margin-top: 3rem;
+    }
+    .contato-info p {
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+      font-size: 15px;
+      margin-bottom: 2rem;
+    }
+    .social-links {
+      display: flex;
+      gap: 1rem;
+    }
+    .social-link {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+    .contato-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 12px 14px;
+      color: var(--white);
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { min-height: 120px; }
+    .form-group select option { background: var(--dark2); color: var(--white); }
+    .btn-send {
+      background: var(--gold);
+      color: var(--white);
+      border: none;
+      padding: 15px 36px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .btn-send:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080C12;
+      padding: 3rem clamp(1.5rem, 5vw, 4rem);
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .footer-verse {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 2rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      color: rgba(255,255,255,0.35);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%,100% { transform: scaleY(1); opacity: 0.5; }
+      50%      { transform: scaleY(0.6); opacity: 1; }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .sobre-grid { grid-template-columns: 1fr; }
+      .sobre-img { aspect-ratio: 16/9; }
+      .sobre-img-accent { display: none; }
+      .local-wrap { grid-template-columns: 1fr; }
+      .contato-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .galeria-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .galeria-item:nth-child(1) { grid-column: 1; grid-row: 1; }
+      .galeria-item:nth-child(5) { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVEGAÇÃO -->
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <div class="nav-logo-icon">A2</div>
+    <!-- SUBSTITUIR por: <img src="logo.png" style="height:40px"> -->
+    <span class="nav-logo-text">Igreja Atos 2</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#cultos">Cultos</a></li>
+    <li><a href="#eventos">Eventos</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#sermoes">Sermões</a></li>
+    <li><a href="#galeria">Galeria</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MENU MOBILE -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#sobre" class="mobile-link">Sobre</a>
+  <a href="#cultos" class="mobile-link">Cultos</a>
+  <a href="#eventos" class="mobile-link">Eventos</a>
+  <a href="#equipe" class="mobile-link">Equipe</a>
+  <a href="#sermoes" class="mobile-link">Sermões</a>
+  <a href="#galeria" class="mobile-link">Galeria</a>
+  <a href="#contato" class="mobile-link">Contato</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Belo Horizonte, MG</span>
+    <h1 class="hero-title">Bem-vindo à<br><em>Igreja Atos 2</em></h1>
+    <p class="hero-verse">
+      "Todos os dias eles se reuniam no templo.<br>
+      Partiam o pão em suas casas e comiam juntos."<br>
+      — Atos 2:46
+    </p>
+    <div class="hero-buttons">
+      <a href="#cultos" class="btn-primary">Nossos Cultos</a>
+      <a href="#sobre" class="btn-outline">Conheça a Igreja</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-grid">
+    <div class="sobre-img">
+      <div class="sobre-img-placeholder">
+        <!-- SUBSTITUIR: <img src="foto-igreja.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>
+        </svg>
+        <span>Foto da Igreja</span>
+      </div>
+      <div class="sobre-img-accent">
+        <span>20+</span>
+        <span>Anos</span>
+      </div>
+    </div>
+    <div class="sobre-text reveal">
+      <p class="section-label">Quem Somos</p>
+      <h2 class="section-title">Uma comunidade<br>de <em>fé e amor</em></h2>
+      <div class="divider"></div>
+      <p>
+        A Igreja Atos 2 é uma comunidade cristã comprometida com a Palavra de Deus,
+        a oração e o amor ao próximo. Nosso nome é inspirado no livro dos Atos dos
+        Apóstolos, capítulo 2, que descreve o nascimento da Igreja Primitiva.
+      </p>
+      <p>
+        <!-- SUBSTITUIR: Escreva aqui a história da sua igreja -->
+        Acreditamos que cada pessoa tem um propósito divino e que juntos podemos fazer a diferença
+        na cidade de Belo Horizonte e além. Nossa missão é alcançar, discipular e enviar.
+      </p>
+      <div class="sobre-valores">
+        <div class="valor-item"><div class="valor-dot"></div><p>Palavra de Deus</p></div>
+        <div class="valor-item"><div class="valor-dot"></div><p>Oração e Adoração</p></div>
+        <div class="valor-item"><div class="valor-dot"></div><p>Comunidade</p></div>
+        <div class="valor-item"><div class="valor-dot"></div><p>Missões</p></div>
+        <div class="valor-item"><div class="valor-dot"></div><p>Família</p></div>
+        <div class="valor-item"><div class="valor-dot"></div><p>Discipulado</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CULTOS -->
+<section id="cultos">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="reveal">
+      <p class="section-label">Programação</p>
+      <h2 class="section-title">Nossos <em>Cultos</em></h2>
+    </div>
+    <div class="cultos-grid reveal">
+      <!-- SUBSTITUIR: ajuste dias, horários e nomes conforme a programação real -->
+      <div class="culto-card">
+        <div class="culto-day">Dom</div>
+        <p class="culto-name">Culto da Família</p>
+        <p class="culto-time">09h00 • 19h00</p>
+        <p class="culto-desc">Culto principal da semana com louvor, palavra e comunhão.</p>
+      </div>
+      <div class="culto-card">
+        <div class="culto-day">Ter</div>
+        <p class="culto-name">Reunião de Oração</p>
+        <p class="culto-time">19h30</p>
+        <p class="culto-desc">Um momento dedicado à intercessão e busca de Deus.</p>
+      </div>
+      <div class="culto-card">
+        <div class="culto-day">Qua</div>
+        <p class="culto-name">Estudo Bíblico</p>
+        <p class="culto-time">19h30</p>
+        <p class="culto-desc">Mergulho profundo na Palavra com discussão e aplicação prática.</p>
+      </div>
+      <div class="culto-card">
+        <div class="culto-day">Sex</div>
+        <p class="culto-name">Culto de Jovens</p>
+        <p class="culto-time">20h00</p>
+        <p class="culto-desc">Ministério dedicado à juventude com louvor contemporâneo e palavra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section id="eventos">
+  <div class="eventos-wrap">
+    <div class="eventos-header reveal">
+      <div>
+        <p class="section-label">Agenda</p>
+        <h2 class="section-title">Próximos <em>Eventos</em></h2>
+      </div>
+      <a href="#" class="ver-todos">Ver todos →</a>
+    </div>
+    <div class="eventos-grid">
+      <!-- SUBSTITUIR: adicione eventos reais com fotos e datas -->
+      <div class="evento-card reveal">
+        <div class="evento-img">
+          <div class="evento-img-placeholder">Foto do Evento<br>(substituir)</div>
+          <span class="evento-date-badge">15 JUN</span>
+        </div>
+        <div class="evento-body">
+          <p class="evento-category">Conferência</p>
+          <h3 class="evento-title">Conferência de Louvor 2025</h3>
+          <p class="evento-info">19h00 · Templo Principal</p>
+        </div>
+      </div>
+      <div class="evento-card reveal">
+        <div class="evento-img">
+          <div class="evento-img-placeholder">Foto do Evento<br>(substituir)</div>
+          <span class="evento-date-badge">22 JUN</span>
+        </div>
+        <div class="evento-body">
+          <p class="evento-category">Família</p>
+          <h3 class="evento-title">Retiro de Casais</h3>
+          <p class="evento-info">Sábado · Chácaras Renascer</p>
+        </div>
+      </div>
+      <div class="evento-card reveal">
+        <div class="evento-img">
+          <div class="evento-img-placeholder">Foto do Evento<br>(substituir)</div>
+          <span class="evento-date-badge">06 JUL</span>
+        </div>
+        <div class="evento-body">
+          <p class="evento-category">Juventude</p>
+          <h3 class="evento-title">Acampamento de Jovens</h3>
+          <p class="evento-info">Sexta a Domingo · Acampamento</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="equipe">
+  <div class="equipe-wrap">
+    <div class="equipe-intro reveal">
+      <p class="section-label">Liderança</p>
+      <h2 class="section-title">Nossa <em>Equipe</em></h2>
+      <div class="divider"></div>
+      <p>Líderes comprometidos com o serviço a Deus e ao povo, guiando nossa comunidade com fé e amor.</p>
+    </div>
+    <div class="equipe-grid">
+      <!-- SUBSTITUIR: adicione fotos e nomes reais. Use <img src="foto.jpg"> dentro de .membro-foto -->
+      <div class="membro-card reveal">
+        <div class="membro-foto">✝</div>
+        <p class="membro-nome">Pastor Nome</p>
+        <p class="membro-cargo">Pastor Titular</p>
+      </div>
+      <div class="membro-card reveal">
+        <div class="membro-foto">✝</div>
+        <p class="membro-nome">Pastora Nome</p>
+        <p class="membro-cargo">Co-Pastora</p>
+      </div>
+      <div class="membro-card reveal">
+        <div class="membro-foto">✝</div>
+        <p class="membro-nome">Líder Nome</p>
+        <p class="membro-cargo">Ministério de Jovens</p>
+      </div>
+      <div class="membro-card reveal">
+        <div class="membro-foto">✝</div>
+        <p class="membro-nome">Líder Nome</p>
+        <p class="membro-cargo">Ministério de Louvor</p>
+      </div>
+      <div class="membro-card reveal">
+        <div class="membro-foto">✝</div>
+        <p class="membro-nome">Líder Nome</p>
+        <p class="membro-cargo">Ministério de Células</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERMÕES -->
+<section id="sermoes">
+  <div class="sermoes-wrap">
+    <div class="reveal">
+      <p class="section-label">Mensagens</p>
+      <h2 class="section-title">Sermões e <em>Pregações</em></h2>
+    </div>
+    <div class="sermoes-grid">
+      <!-- SUBSTITUIR: adicione links reais para YouTube/Spotify/etc. -->
+      <div class="sermao-card reveal">
+        <p class="sermao-date">01 JUN 2025</p>
+        <h3 class="sermao-titulo">O Poder da Ressurreição</h3>
+        <p class="sermao-pastor">Pr. Nome do Pastor</p>
+        <p class="sermao-verse">"Porque eu sei que o meu Redentor vive..." — Jó 19:25</p>
+        <div class="sermao-play">
+          <div class="play-icon">▶</div>
+          Assistir pregação
+        </div>
+      </div>
+      <div class="sermao-card reveal">
+        <p class="sermao-date">25 MAI 2025</p>
+        <h3 class="sermao-titulo">Fé que Move Montanhas</h3>
+        <p class="sermao-pastor">Pr. Nome do Pastor</p>
+        <p class="sermao-verse">"Se tiverdes fé como um grão de mostarda..." — Mt 17:20</p>
+        <div class="sermao-play">
+          <div class="play-icon">▶</div>
+          Assistir pregação
+        </div>
+      </div>
+      <div class="sermao-card reveal">
+        <p class="sermao-date">18 MAI 2025</p>
+        <h3 class="sermao-titulo">Vida em Abundância</h3>
+        <p class="sermao-pastor">Pra. Nome da Pastora</p>
+        <p class="sermao-verse">"Eu vim para que tenham vida e a tenham em abundância." — Jo 10:10</p>
+        <div class="sermao-play">
+          <div class="play-icon">▶</div>
+          Assistir pregação
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="galeria">
+  <div class="galeria-wrap">
+    <div class="reveal">
+      <p class="section-label">Memórias</p>
+      <h2 class="section-title">Nossa <em>Galeria</em></h2>
+    </div>
+    <div class="galeria-grid reveal">
+      <!-- SUBSTITUIR: background-image: url('foto1.jpg') em cada item -->
+      <div class="galeria-item"><span>Foto 1</span></div>
+      <div class="galeria-item"><span>Foto 2</span></div>
+      <div class="galeria-item"><span>Foto 3</span></div>
+      <div class="galeria-item"><span>Foto 4</span></div>
+      <div class="galeria-item"><span>Foto 5</span></div>
+    </div>
+    <p class="galeria-nota reveal">Para ver mais fotos, acesse nossas redes sociais.</p>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="local-wrap">
+    <div class="reveal">
+      <p class="section-label">Onde Estamos</p>
+      <h2 class="section-title">Como <em>Chegar</em></h2>
+      <div class="divider"></div>
+      <div class="local-item">
+        <p class="local-item-label">Endereço</p>
+        <!-- SUBSTITUIR: endereço real da igreja -->
+        <p>Rua [Nome da Rua], [Número]<br>Bairro [Nome], Belo Horizonte – MG<br>CEP: [XXXXX-XXX]</p>
+      </div>
+      <div class="local-item">
+        <p class="local-item-label">Telefone</p>
+        <p><!-- SUBSTITUIR -->(31) 99999-9999</p>
+      </div>
+      <div class="local-item">
+        <p class="local-item-label">E-mail</p>
+        <p><!-- SUBSTITUIR -->contato@igrejaatos2.com.br</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <!-- SUBSTITUIR: cole o embed do Google Maps aqui -->
+      <div class="mapa-placeholder">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+        <span>Mapa do Google</span>
+        <span style="font-size:11px;color:rgba(255,255,255,0.2);text-align:center;max-width:200px">Cole aqui o embed do<br>Google Maps</span>
+        <a href="https://maps.google.com" target="_blank">Abrir no Google Maps</a>
+      </div>
+      <!-- Cole o iframe do Google Maps aqui:
+      <iframe
+        src="https://www.google.com/maps/embed?pb=SEU_CODIGO_AQUI"
+        width="100%" height="380" style="border:0;" allowfullscreen loading="lazy">
+      </iframe>
+      -->
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="reveal">
+      <p class="section-label">Fale Conosco</p>
+      <h2 class="section-title">Entre em <em>Contato</em></h2>
+    </div>
+    <div class="contato-wrap">
+      <div class="contato-info reveal">
+        <p>Tem alguma dúvida, pedido de oração ou quer conhecer mais sobre nossa comunidade? Ficaremos felizes em responder.</p>
+        <div class="social-links">
+          <!-- SUBSTITUIR: links reais para as redes sociais -->
+          <a href="#" class="social-link" title="Instagram">In</a>
+          <a href="#" class="social-link" title="Facebook">Fb</a>
+          <a href="#" class="social-link" title="YouTube">Yt</a>
+          <a href="#" class="social-link" title="WhatsApp">Wa</a>
+        </div>
+      </div>
+      <form class="contato-form reveal" onsubmit="enviarForm(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Seu nome completo" required>
+          </div>
+          <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="seu@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="assunto">Assunto</label>
+          <select id="assunto">
+            <option value="">Selecione um assunto</option>
+            <option>Informações sobre a Igreja</option>
+            <option>Pedido de Oração</option>
+            <option>Batismo</option>
+            <option>Casamento</option>
+            <option>Aconselhamento Pastoral</option>
+            <option>Outro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" placeholder="Escreva sua mensagem aqui..." required></textarea>
+        </div>
+        <button type="submit" class="btn-send">Enviar Mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p class="footer-logo">Igreja Atos 2</p>
+  <p class="footer-verse">"E perseveravam na doutrina dos apóstolos..." — Atos 2:42</p>
+  <div class="footer-links">
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#cultos">Cultos</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#sermoes">Sermões</a>
+    <a href="#contato">Contato</a>
+  </div>
+  <p class="footer-copy">© 2025 Igreja Atos 2 – Belo Horizonte, MG. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const mobileClose = document.getElementById('mobileClose');
+  const mobileLinks = document.querySelectorAll('.mobile-link');
+
+  hamburger.addEventListener('click', () => mobileMenu.classList.add('open'));
+  mobileClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Contact form
+  function enviarForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-send');
+    btn.textContent = 'Enviado! ✓';
+    btn.style.background = '#2d6a4f';
+    setTimeout(() => {
+      btn.textContent = 'Enviar Mensagem';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+    // SUBSTITUIR: conecte a um serviço como EmailJS, Formspree ou seu backend
+    // Exemplo com Formspree: <form action="https://formspree.io/f/SEU_ID" method="POST">
+  }
+</script>
+</body>
+</html>
